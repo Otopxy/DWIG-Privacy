@@ -1,12 +1,6 @@
 # DWIG Privacy Policy — Vercel-ready static site
 
-## Before deployment
 
-Open both `index.html` and `privacy-policy/index.html` and replace:
-
-- `[INSERT PRIVACY EMAIL]`
-- `[INSERT WEBSITE OR PRIVACY PAGE URL]`
-- `[OPTIONAL BUSINESS MAILING ADDRESS]`
 
 The two HTML files contain the same policy so both of these routes work:
 
@@ -30,4 +24,4 @@ vercel
 vercel --prod
 ```
 
-Use the final HTTPS URL ending in `/privacy-policy` in App Store Connect.
+
