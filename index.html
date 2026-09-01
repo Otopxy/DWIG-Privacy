@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="DWIG Privacy Policy describing account, calendar, location, Work Source, AI, cloud, retention, and deletion practices.">
+<meta name="description" content="DWIG Privacy Policy describing account, calendar, location, nearby places, voice debrief, Work Source, AI, cloud, retention, and deletion practices.">
 <title>DWIG Privacy Policy</title>
 <style>
 :root { color-scheme: light dark; --bg:#f8f9fb; --surface:#ffffff; --text:#1b2430; --muted:#5b6775; --line:#dce2e8; --accent:#173b57; --link:#145ea8; }
@@ -22,6 +22,8 @@ ul { margin:0 0 16px; padding-left:24px; }
 li { margin:5px 0; }
 a { color:var(--link); }
 .contact { padding:20px 22px; background:var(--surface); border:1px solid var(--line); border-radius:12px; }
+.policy-links { display:flex; flex-wrap:wrap; gap:10px 18px; margin:14px 0 0; padding:0; list-style:none; }
+.policy-links li { margin:0; }
 .notice { margin-top:18px; color:var(--muted); font-size:.94rem; }
 footer { margin-top:44px; padding-top:18px; border-top:1px solid var(--line); color:var(--muted); font-size:.9rem; }
 @media (max-width:600px) { main { padding:24px 16px 48px; } header { padding:22px 20px; } h1 { font-size:1.8rem; } }
@@ -31,9 +33,14 @@ footer { margin-top:44px; padding-top:18px; border-top:1px solid var(--line); co
 <main>
 <header>
 <h1>DWIG Privacy Policy</h1>
-<p class="meta"><strong>Effective date:</strong> August 20, 2026<br><strong>Last updated:</strong> August 20, 2026</p>
+<p class="meta"><strong>Effective date:</strong> August 20, 2026<br><strong>Last updated:</strong> September 1, 2026</p>
 <p>DWIG is operated by <strong>Cosmo Connected Inc. / DWIG</strong> (“DWIG,” “we,” “us,” or “our”).</p>
 <p class="meta"><strong>Privacy contact:</strong> <a href="mailto:info@dwig.ai">info@dwig.ai</a><br><strong>Privacy website:</strong> <a href="https://dwig-privacy.vercel.app/">https://dwig-privacy.vercel.app/</a></p>
+<ul class="policy-links" aria-label="Privacy policy links">
+<li><a href="#account-deletion">Account and data deletion</a></li>
+<li><a href="#voice-debrief">Voice-assisted debrief</a></li>
+<li><a href="#location-and-context">Location and context monitoring</a></li>
+</ul>
 </header>
 <section id="1--about-this-policy-and-private-alpha-notice">
 <h2>1. About This Policy and Private-Alpha Notice</h2>
@@ -57,7 +64,7 @@ footer { margin-top:44px; padding-top:18px; border-top:1px solid var(--line); co
 </ul>
 <p>Sign in with Apple, Google sign-in, and passwordless Email Link authenticate your DWIG account. They do not automatically grant DWIG access to Gmail, Microsoft 365, Salesforce, your device calendar, or another Work Source.</p>
 <h3>2.2 Profile, preference, and application information</h3>
-<p>DWIG may process the name you ask DWIG to use, travel mode, arrival and preparation buffers, notification settings, assistant tone, Context Monitoring choice, appearance and accessibility preferences, app version, build number, and identifiers used to manage recommendations, actions, reminders, dismissals, and feedback.</p>
+<p>DWIG may process the name you ask DWIG to use, travel mode, arrival and preparation buffers, notification settings, assistant tone, appearance and accessibility preferences, app version, build number, permission state, and identifiers used to manage recommendations, actions, reminders, dismissals, and feedback.</p>
 <h3>2.3 Calendar information</h3>
 <p>With your permission, DWIG may read calendar information available through the device or an approved calendar connection, including:</p>
 <ul>
@@ -68,9 +75,10 @@ footer { margin-top:44px; padding-top:18px; border-top:1px solid var(--line); co
 <li>calendar and source information needed to reconcile, organize, or deduplicate events.</li>
 </ul>
 <p>DWIG uses calendar information to understand commitments, calculate action deadlines, identify schedule conflicts, prepare meeting context, and decide whether to recommend preparation, travel, joining, calling, reviewing, clarifying, or remaining quiet.</p>
-<h3>2.4 Location and motion-related information</h3>
+<h3 id="location-and-context">2.4 Location and motion-related information</h3>
 <p>With your permission, DWIG may process precise or approximate location, latitude, longitude, accuracy, timestamp, and device-reported speed. DWIG may use this information to estimate a starting point, infer a basic motion state, calculate travel, recognize arrival, avoid recommending travel when you are already at the destination, and provide location-relevant assistance.</p>
-<p>Foreground location is requested separately from optional background location. If you explicitly enable Context Monitoring and grant the required operating-system permission, DWIG may receive limited location updates while the app is not actively open to support arrival, departure, or time-sensitive recommendations. DWIG does not intend to create a continuous, long-term raw location history by default, and it does not provide manager-facing location history or idle-time monitoring.</p>
+<p>Context monitoring follows the Location permission automatically; there is no separate DWIG monitoring switch. When you allow foreground location, DWIG may monitor limited location changes while the app is open so recommendations can update without a manual refresh. You can stop this processing by changing or revoking Location permission in your device settings.</p>
+<p>Background location is an additional operating-system permission. If you separately allow background location, DWIG may receive limited location updates while the app is not actively open to support arrival, departure, or time-sensitive recommendations. DWIG does not intend to create a continuous, long-term raw location history by default, continuously poll high-accuracy GPS, or provide manager-facing location history or idle-time monitoring.</p>
 <h3>2.5 Route, weather, destination, places, and parking information</h3>
 <p>DWIG may send limited information such as coordinates, destination addresses, travel mode, requested arrival time, or place-search terms to configured providers in order to obtain:</p>
 <ul>
@@ -80,6 +88,8 @@ footer { margin-top:44px; padding-top:18px; border-top:1px solid var(--line); co
 <li>place names, categories, hours, phone numbers, websites, ratings, access information, or nearby options; and</li>
 <li>nearby parking locations, estimated walking time, and other available parking details.</li>
 </ul>
+<p>When location permission is granted, DWIG may send an upcoming in-person event’s venue or address text to Apple’s native geocoding service on iOS or the Android platform mapping provider to resolve destination coordinates for automatic arrival detection and travel calculations.</p>
+<p>When you open “Find a useful nearby option,” DWIG sends your current precise latitude and longitude to Google Places with fixed search parameters to retrieve nearby cafés, restaurants, charging locations, parks, libraries, rest stops, visitor or community facilities, shopping areas, and similar useful places. That nearby request does not include calendar, email, CRM, or identity data. DWIG omits provider coordinates from the nearby results it retains so the result list is not stored as a coordinate history.</p>
 <p>Parking information does not necessarily represent live occupancy or a confirmed space. DWIG does not claim that parking is available unless a connected provider specifically verifies it.</p>
 <h3>2.6 Optional Work Sources: Gmail, Microsoft 365, and Salesforce</h3>
 <p>You may separately choose to connect a Work Source. Each connection requires a provider sign-in and consent flow. Connecting or disconnecting a Work Source is separate from signing in to or signing out of DWIG.</p>
@@ -96,9 +106,13 @@ footer { margin-top:44px; padding-top:18px; border-top:1px solid var(--line); co
 <p>DWIG does not use connected Gmail, Outlook, Salesforce, calendar, or location content to train a general-purpose artificial-intelligence model, and it does not use that content for advertising.</p>
 <h3>2.9 Notifications</h3>
 <p>If you allow notifications, DWIG may schedule or manage alerts for leaving, preparing, joining, reviewing, changes, reminders, or other time-sensitive recommendations. DWIG may process whether a notification was scheduled, replaced, cancelled, delivered, opened, dismissed, or associated with a handled recommendation.</p>
-<h3>2.10 Feedback, diagnostics, and support</h3>
+<h3 id="voice-debrief">2.10 Voice-assisted debrief</h3>
+<p>Voice-assisted debrief is optional. DWIG requests microphone and speech-recognition permission only when you choose the voice option, and recording begins only after you tap the recording control. You can deny or revoke those permissions and type a debrief instead.</p>
+<p>During a voice debrief, microphone audio is provided to the speech-recognition service selected by the operating system. Depending on the device and service, recognition may occur on the device or may be processed by Apple, Google, or another configured Android speech-recognition provider over a network. Those providers may process technical information under their own terms and privacy policies.</p>
+<p>DWIG receives the resulting transcript, shows it live, organizes only the details present into an editable debrief, and requires you to review before saving. DWIG does not persist a raw audio file. The reviewed transcript and structured debrief are stored locally as part of the app’s outcome history and are not automatically sent to a CRM, message recipient, DWIG backend, or AI service. A future synchronization or sharing action would require separate disclosure and user approval.</p>
+<h3>2.11 Feedback, diagnostics, and support</h3>
 <p>You may submit feedback such as Helpful, Not useful, Too early, Too late, accepted, dismissed, written comments, screenshots, or issue reports. Apple TestFlight or Google Play may provide beta feedback, crash information, device model, operating-system version, app version, session information, or screenshots you choose to submit.</p>
-<p>DWIG may process limited, redacted technical information needed to secure and operate the service, such as request status, provider availability, timestamps, app version, error category, and correlation identifiers. Protected Developer diagnostics are designed to be redacted and short-lived. Runtime V2 diagnostic content is not intended to be uploaded as a general user profile.</p>
+<p>DWIG may process limited, redacted technical information needed to secure and operate the service, such as request status, provider availability, timestamps, app version, error category, and correlation identifiers. Diagnostics in authorized internal builds are designed to be redacted and short-lived and are not intended to be uploaded as a general user profile.</p>
 </section>
 <section id="3--information-dwig-does-not-intentionally-access">
 <h2>3. Information DWIG Does Not Intentionally Access</h2>
@@ -106,7 +120,8 @@ footer { margin-top:44px; padding-top:18px; border-top:1px solid var(--line); co
 <ul>
 <li>SMS, iMessage, or other message-history content;</li>
 <li>the device Contacts address book;</li>
-<li>microphone recordings or voice transcripts;</li>
+<li>microphone input outside a voice debrief that you explicitly start;</li>
+<li>persistent raw audio recordings from a voice debrief;</li>
 <li>camera or photo-library content;</li>
 <li>HealthKit, medical records, or health-monitoring data;</li>
 <li>payment-card information;</li>
@@ -127,6 +142,7 @@ footer { margin-top:44px; padding-top:18px; border-top:1px solid var(--line); co
 <li>calculate preparation, join, call, travel, arrival, and review deadlines;</li>
 <li>detect conflicts, lateness, arrival, impractical travel, missing context, and material changes;</li>
 <li>prepare Sales Event Missions, meeting context, drafts, debriefs, and follow-up assistance;</li>
+<li>transcribe and organize an optional voice debrief that you explicitly start and review;</li>
 <li>obtain route, weather, place, destination, and parking information;</li>
 <li>generate, rank, explain, and update recommendations;</li>
 <li>schedule and reconcile notifications;</li>
@@ -141,7 +157,7 @@ footer { margin-top:44px; padding-top:18px; border-top:1px solid var(--line); co
 <section id="5--local-and-cloud-processing">
 <h2>5. Local and Cloud Processing</h2>
 <h3>5.1 On-device processing and storage</h3>
-<p>DWIG is designed to perform substantial processing on the device. Information stored locally may include onboarding status, permission state, name and preferences, recent context, cached provider results, recommendation and action state, notification state, handled or dismissed outcomes, typed debriefs, and session-scoped Demo or Developer state.</p>
+<p>DWIG is designed to perform substantial processing on the device. Information stored locally may include onboarding status, permission state, name and preferences, recent context, cached provider results, recommendation and action state, notification state, handled or dismissed outcomes, typed or user-reviewed voice-debrief transcripts and structured debriefs, and internal diagnostic state where applicable.</p>
 <p>Local data generally remains until you clear local data, sign out where the applicable state is cleared, delete your account, delete the app, or the operating system removes the data.</p>
 <h3>5.2 Cloud account and integration state</h3>
 <p>DWIG maintains limited cloud state necessary for authentication, provider connections, security, and account deletion. This may include Firebase account information, provider connection metadata, short-lived OAuth transaction records, encrypted credential envelopes, source freshness, and lifecycle or security records.</p>
@@ -154,8 +170,8 @@ footer { margin-top:44px; padding-top:18px; border-top:1px solid var(--line); co
 <p>We disclose information only as needed to operate DWIG, provide a user-requested feature, protect the service, comply with law, or complete a business transaction subject to appropriate safeguards.</p>
 <p>Current service-provider categories may include:</p>
 <ul>
-<li>Apple, for Sign in with Apple, TestFlight, device permissions, notifications, crash reports, and beta feedback;</li>
-<li>Google and Firebase, for Google sign-in, passwordless Email Link, Firebase Authentication, Google Cloud hosting, Firestore, key and secret management, Gmail access, route, geocoding, places, weather, and AI-assisted reasoning;</li>
+<li>Apple, for Sign in with Apple, TestFlight, device permissions, native geocoding, speech recognition where selected by the device, notifications, crash reports, and beta feedback;</li>
+<li>Google and Firebase, for Google sign-in, passwordless Email Link, Firebase Authentication, Google Cloud hosting, Firestore, key and secret management, Gmail access, route, geocoding, places, weather, Android speech recognition where selected by the device, and AI-assisted reasoning;</li>
 <li>Microsoft, for Microsoft identity and Microsoft Graph access to an approved Microsoft 365 or Outlook account;</li>
 <li>Salesforce, for OAuth authorization and read-only access to approved CRM information;</li>
 <li>website hosting, technical infrastructure, security, and support providers; and</li>
@@ -179,6 +195,7 @@ footer { margin-top:44px; padding-top:18px; border-top:1px solid var(--line); co
 <li>OAuth transaction records are designed to be short-lived and subject to completion, expiry, replay, cancellation, and cleanup controls.</li>
 <li>On-device data remains until cleared through the app, removed through account deletion, deleted with the app, or removed by the operating system.</li>
 <li>Raw continuous location history is not maintained by default.</li>
+<li>DWIG does not persist raw voice-debrief audio. A user-reviewed transcript and structured debrief remain locally until you clear local data, delete your account, delete the app, or the operating system removes the data.</li>
 <li>Beta feedback, support communications, and security records may be retained as needed to resolve issues, prevent abuse, document requests, or comply with law.</li>
 <li>Third-party providers retain information according to their own policies and contractual terms.</li>
 </ul>
@@ -189,8 +206,8 @@ footer { margin-top:44px; padding-top:18px; border-top:1px solid var(--line); co
 <p>You can control DWIG and its data access in several ways:</p>
 <ul>
 <li>Use Trust &amp; Access or Work Sources to review, connect, pause, refresh, or disconnect optional providers.</li>
-<li>Use your device settings to change Calendar, Location, Background Location, Notification, or other permissions.</li>
-<li>Disable Context Monitoring without deleting your account.</li>
+<li>Use your device settings to change Calendar, Location, Background Location, Notifications, Microphone, Speech Recognition, or other permissions.</li>
+<li>Context monitoring runs automatically while Location is allowed. To stop it, change or revoke Location permission in your device settings. Background monitoring stops when background-location permission is removed.</li>
 <li>Use Clear local data to remove local settings, caches, recommendations, debriefs, and related device state. Clearing local data does not by itself delete your cloud account or revoke a connected provider.</li>
 <li>Sign out to end the authenticated DWIG session on the device. Signing out does not necessarily revoke an external provider connection.</li>
 <li>Disconnect Gmail, Microsoft 365, or Salesforce to remove the applicable DWIG connection and revoke or delete stored provider credentials where supported.</li>
@@ -200,10 +217,10 @@ footer { margin-top:44px; padding-top:18px; border-top:1px solid var(--line); co
 </ul>
 <p>Revoking permission or disconnecting a source may reduce or disable recommendations that depend on that information. DWIG is designed to show a limited or unavailable state rather than pretending that missing context exists.</p>
 </section>
-<section id="10--account-deletion-and-data-deletion">
+<section id="account-deletion">
 <h2>10. Account Deletion and Data Deletion</h2>
 <p>You may request deletion of your DWIG account from the Account section in DWIG Settings. For security, the app may require recent reauthentication before completing deletion.</p>
-<p>A completed account-deletion request is designed to delete the Firebase identity, remove DWIG backend provider connections and encrypted provider-token records, clear associated local profile and recommendation state on the device, cancel relevant notifications, and remove protected Developer authorization associated with the account.</p>
+<p>A completed account-deletion request is designed to delete the Firebase identity, remove DWIG backend provider connections and encrypted provider-token records, clear associated local profile, recommendation, nearby-result, debrief, and internal diagnostic state on the device, and cancel relevant notifications.</p>
 <p>Deleting your DWIG account does not delete your Google, Microsoft, Salesforce, Apple, or other third-party account. Those providers may retain information under their own policies. You may also revoke DWIG directly from the provider’s account-security controls.</p>
 <p>If you cannot access the app, you may request deletion by emailing <a href="mailto:info@dwig.ai">info@dwig.ai</a> from the email address associated with your DWIG account and using the subject “DWIG Account Deletion.” We may request information reasonably necessary to verify account ownership. Do not send passwords, authentication codes, or provider tokens.</p>
 <p>Deletion may not be immediate in provider backups or systems controlled by third parties. Limited records may be retained for security, fraud prevention, legal compliance, dispute resolution, or proof that the deletion request was completed.</p>
